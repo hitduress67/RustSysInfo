@@ -1,0 +1,29 @@
+[package]
+name = "rustsysinfo"
+version = "1.0.0"
+edition = "2021"
+description = "Pure Rust Android system info dashboard"
+
+[lib]
+name = "rustsysinfo"
+crate-type = ["cdylib"]
+
+[dependencies]
+log = "0.4"
+android_logger = "0.13"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[package.metadata.android]
+resources = "res"
+
+[package.metadata.android.signing.release]
+path = "/tmp/release.keystore"
+keystore_password = "android"
+alias = "release"
+password = "android"
